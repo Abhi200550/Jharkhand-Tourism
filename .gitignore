@@ -163,3 +163,10 @@ public/uploads/
 *.backup
 *.bak
 *.tmp
+
+# Local settings and shared configuration templates
+.env
+.env.*
+!.env.example
+!/client/public/
+!/client/public/index.html
