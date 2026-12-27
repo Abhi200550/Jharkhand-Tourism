@@ -157,7 +157,6 @@ const SellerDashboard = () => {
   
   const totalViews = products.reduce((sum, p) => sum + (p.views || 0), 0);
   const approvedProducts = products.filter(p => p.isApproved).length;
-  const pendingProducts = products.filter(p => !p.isApproved).length;
 
   // Handle auth errors
   if (productsQ.error?.response?.status === 401 || bookingsQ.error?.response?.status === 401) {

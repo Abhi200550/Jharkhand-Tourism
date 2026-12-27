@@ -4,8 +4,6 @@ import { useAuth } from '../../contexts/AuthContext';
 import { 
   Bars3Icon, 
   XMarkIcon, 
-  UserIcon, 
-  Cog6ToothIcon,
   ArrowRightOnRectangleIcon,
   MapPinIcon,
   ShoppingBagIcon,

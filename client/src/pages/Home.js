@@ -4,7 +4,6 @@ import {
   MapPinIcon, 
   CameraIcon, 
   HeartIcon,
-  StarIcon,
   ArrowRightIcon,
   PlayIcon
 } from '@heroicons/react/24/outline';
@@ -13,7 +12,6 @@ import baidhnath from './baidhnath.jpg';
 import betla from './betla.jpg';
 import hundru from './hundru.jpg';
 import jagannath from './jagannath.jpg';
-import mainHero from './main.jpg';
 
 const Home = () => {
   const featuredDestinations = [

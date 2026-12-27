@@ -4,8 +4,6 @@ import { useQuery } from 'react-query';
 import { useAuth } from '../contexts/AuthContext';
 import { 
   MapPinIcon, 
-  StarIcon, 
-  FunnelIcon,
   MagnifyingGlassIcon,
   HeartIcon
 } from '@heroicons/react/24/outline';

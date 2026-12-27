@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import { 
   MapPinIcon, 
   PhoneIcon, 
-  EnvelopeIcon,
-  GlobeAltIcon
+  EnvelopeIcon
 } from '@heroicons/react/24/outline';
 
 const Footer = () => {

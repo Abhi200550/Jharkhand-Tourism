@@ -95,7 +95,7 @@ const ReactTourismChatbot = ({ botName = 'Tourism Assistant' }) => {
       },
       path: 'loop'
     }
-  }), []);
+  }), [botName]);
 
   const settings = useMemo(() => ({
     general: {
