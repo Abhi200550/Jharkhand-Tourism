@@ -10,6 +10,12 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
+if (process.env.NODE_ENV === 'production') {
+  if (!process.env.MONGODB_URI || !process.env.CLIENT_URL || (process.env.JWT_SECRET || '').trim().length < 32) {
+    throw new Error('Configure MONGODB_URI, CLIENT_URL and a random JWT_SECRET of at least 32 characters');
+  }
+}
+
 const app = express();
 
 // Security middleware
@@ -40,10 +46,7 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/jharkhand_tourism', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/jharkhand_tourism')
 .then(() => console.log('MongoDB connected successfully'))
 .catch(err => console.error('MongoDB connection error:', err));
 
@@ -57,7 +60,16 @@ app.use('/api/feedback', require('./routes/feedback'));
 app.use('/api/analytics', require('./routes/analytics'));
 // app.use('/api/ai', require('./routes/ai')); // removed per request: no chatbot APIs
 // app.use('/api/chat', require('./routes/mlChat'));
-app.use('/api/payments', require('./routes/payments'));
+if (process.env.STRIPE_SECRET_KEY) {
+  app.use('/api/payments', require('./routes/payments'));
+} else {
+  app.use('/api/payments', (_req, res) => res.status(503).json({ error: 'Payments are not configured' }));
+}
+
+app.get('/api/ready', (_req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ ready });
+});
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -87,8 +99,12 @@ app.use('*', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV} mode`);
+});
+
+process.once('SIGTERM', () => {
+  server.close(() => mongoose.disconnect().catch(() => { process.exitCode = 1; }));
 });
 
 module.exports = app;
